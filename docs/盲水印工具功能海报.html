@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青莲 · 图片盲水印工具 功能海报</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: #dfece8;
+    display: flex; justify-content: center; align-items: flex-start;
+    padding: 28px 0;
+  }
+  .poster {
+    width: 900px; min-height: 1200px; position: relative; overflow: hidden;
+    background: linear-gradient(168deg, #f7fbf9 0%, #eef5f2 46%, #e7f1ee 100%);
+    border-radius: 24px; padding: 52px 50px 40px;
+    box-shadow: 0 24px 60px rgba(31, 111, 92, 0.18);
+  }
+  /* 背景装饰圆 */
+  .deco-circle { position: absolute; border-radius: 50%; opacity: .5; pointer-events: none; }
+  .dc1 { width: 360px; height: 360px; right: -120px; top: -120px; background: radial-gradient(circle, #d6ece6 0%, rgba(214,236,230,0) 70%); }
+  .dc2 { width: 300px; height: 300px; left: -110px; bottom: -90px; background: radial-gradient(circle, #dcefe9 0%, rgba(220,239,233,0) 70%); }
+
+  /* 顶部 */
+  .header { display: flex; align-items: center; gap: 30px; position: relative; z-index: 2; }
+  .header-text { flex: 1; }
+  .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: 2px;
+    color: #2f8f7a; font-weight: 500; margin-bottom: 14px; }
+  .kicker::before { content: ""; width: 26px; height: 1.5px; background: #2f8f7a; }
+  h1 { font-family: "Noto Serif SC", "Noto Sans SC", serif; font-weight: 900; color: #1f6f5c;
+    font-size: 40px; line-height: 1.2; letter-spacing: 1px; }
+  h1 .dot { color: #7fb8ad; }
+  .subtitle { margin-top: 14px; font-size: 16px; color: #5a7a72; line-height: 1.7; font-weight: 300; }
+  .lotus { width: 210px; height: 210px; border-radius: 50%; object-fit: cover;
+    box-shadow: 0 12px 30px rgba(31,111,92,.16); border: 6px solid #fff; }
+
+  .tags { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+  .tag { font-size: 12.5px; color: #1f6f5c; background: rgba(255,255,255,.75); border: 1px solid #dcebe7;
+    border-radius: 999px; padding: 6px 14px; }
+
+  /* 功能网格 */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; position: relative; z-index: 2; }
+  .card { background: rgba(255,255,255,.82); border: 1px solid #e0eeea; border-radius: 18px;
+    padding: 22px 20px; box-shadow: 0 6px 18px rgba(31,111,92,.07); }
+  .icon { width: 46px; height: 46px; border-radius: 13px; background: #e7f3ef; display: flex;
+    align-items: center; justify-content: center; font-size: 23px; margin-bottom: 14px; }
+  .card h3 { font-size: 16.5px; font-weight: 700; color: #23423c; margin-bottom: 8px; }
+  .card p { font-size: 13px; color: #5a7a72; line-height: 1.7; font-weight: 300; }
+
+  /* 底部声明 */
+  .footer { margin-top: 34px; position: relative; z-index: 2; background: rgba(31,111,92,.07);
+    border: 1px solid #dcebe7; border-radius: 16px; padding: 18px 22px; }
+  .footer .label { font-size: 12px; font-weight: 700; color: #1f6f5c; letter-spacing: 1px; margin-bottom: 8px; }
+  .footer p { font-size: 12.5px; color: #46635c; line-height: 1.8; }
+  .repo { font-family: Consolas, "Courier New", monospace; color: #1f6f5c; }
+  .footer .meta { margin-top: 10px; font-size: 11.5px; color: #7a968f; }
+</style>
+</head>
+<body>
+  <div class="poster">
+    <div class="deco-circle dc1"></div>
+    <div class="deco-circle dc2"></div>
+
+    <div class="header">
+      <div class="header-text">
+        <div class="kicker">图片溯源 · 防泄漏标记工具</div>
+        <h1>青莲<span class="dot"> · </span>图片盲水印工具</h1>
+        <div class="subtitle">肉眼无痕地把文字或图片隐藏进原图，后续不需要原图即可提取水印，用于版权核验、来源追溯与防泄漏标记。</div>
+        <div class="tags">
+          <span class="tag">本地可运行</span>
+          <span class="tag">单文件 EXE</span>
+          <span class="tag">提取无须原图</span>
+          <span class="tag">多格式报告</span>
+        </div>
+      </div>
+      <img class="lotus" src="../assets/qinglian_256.png" alt="青莲莲花">
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="icon">🖼️</div>
+        <h3>文字 / 图片水印</h3>
+        <p>支持文字水印与图片水印两种嵌入方式，对应提取流程完整闭环，提取时不依赖原始底片。</p>
+      </div>
+      <div class="card">
+        <div class="icon">📂</div>
+        <h3>批量打标 · 批量核验</h3>
+        <p>对整个文件夹图片批量打上同一文字水印；核验时逐张提取比对，结果可导出 CSV 汇总。</p>
+      </div>
+      <div class="card">
+        <div class="icon">🧪</div>
+        <h3>暴力测试矩阵</h3>
+        <p>12 项攻击逐项提取比对：JPEG 压缩、缩放、裁剪、亮度、椒盐噪声、旋转、局部遮挡等。</p>
+      </div>
+      <div class="card">
+        <div class="icon">✂️</div>
+        <h3>反裁剪恢复</h3>
+        <p>以完整带水印图为模板做匹配定位，把被裁残缺图补全回原尺寸后再提取，还原被破坏的局部。</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔄</div>
+        <h3>反旋转 · 角度扫描</h3>
+        <p>知道角度可直接反向回正提取；角度未知时自动扫描 ±45°，挑水印相似度与置信度最高的角度。</p>
+      </div>
+      <div class="card">
+        <div class="icon">📄</div>
+        <h3>多格式核验报告</h3>
+        <p>核验结果一键导出 HTML 网页、长图 PNG 或 PDF，含逐项结果、相似度、置信度与图片指纹。</p>
+      </div>
+      <div class="card">
+        <div class="icon">🕐</div>
+        <h3>历史记录留存</h3>
+        <p>嵌入、单图核验、反裁剪、反旋转、暴力测试与批量核验动作自动留存，可按时间倒查每张图。</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔍</div>
+        <h3>图片指纹哈希</h3>
+        <p>SHA256 校验文件字节完整性，改动即变；pHash 感知哈希判断两张图是否视觉相似。</p>
+      </div>
+      <div class="card">
+        <div class="icon">📊</div>
+        <h3>提取置信度</h3>
+        <p>除提取文字外给出 0~1 置信度，区分“提取得像不像”与“这次把握大不大”，临界还原可再核验。</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="label">开源与封装说明</div>
+      <p>核心水印算法基于 GitHub 开源项目 <span class="repo">guofei9987/blind_watermark</span>（MIT 协议），嵌入提取原理非从零自研；界面、批量处理、核验报告、反裁剪 / 反旋转恢复与鲁棒性档位为本项目封装。</p>
+      <div class="meta">算法库版本 blind-watermark 0.4.4　·　DWT-DCT-SVD 频域嵌入　·　水印密码 / 分块密码 / bit 长度 / 鲁棒性档位需嵌入与核验保持一致</div>
+    </div>
+  </div>
+</body>
+</html>

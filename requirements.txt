@@ -1,0 +1,6 @@
+# 运行依赖（已在 Python 3.14 实测锁定版本）
+blind-watermark==0.4.4
+opencv-python==5.1.0.95
+numpy==2.5.5
+PyWavelets==1.10.0
+Pillow==13.0.0
